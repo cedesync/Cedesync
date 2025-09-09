@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CedeSync Community</title>
+  <link rel="icon" type="image/png" href="64xlogocede.png" sizes="64x64" />
+  <style>
+    :root{
+      --bg-1:#0b1b46;
+      --bg-2:#0a2a72;
+      --bg-3:#143d8b;
+      --card: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.18);
+      --text: #e9f0ff;
+      --muted: #a8b5d9;
+      --cta-1:#b44cff;
+      --cta-2:#ff4fb6;
+      --blob-a:#ff6bd6;
+      --blob-b:#6d6bff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 800px at 10% -10%, #1a3a9a30 0%, transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%, #1a3a9a24 0%, transparent 55%),
+        radial-gradient(800px 600px at 50% 120%, #102b7440 0%, transparent 60%),
+        radial-gradient(circle at 50% 35%, var(--bg-3), var(--bg-2) 45%, var(--bg-1));
+      overflow-x:hidden;
+    }
+
+    .nav{position:fixed; left:50%; top:18px; transform:translateX(-50%); z-index:10; width:min(1100px,92vw); display:flex; align-items:center; gap:14px; padding:10px 14px; border-radius:18px; background:var(--card); backdrop-filter: blur(10px); border:1px solid var(--stroke);}
+    .nav img{height:28px;}
+    .grow{flex:1}
+    .nav a{color:var(--text); text-decoration:none; opacity:.85; font-size:14px; margin:0 8px}
+    .nav a:hover{opacity:1}
+
+    .hero{position:relative; min-height:100svh; display:grid; place-items:center; z-index:1}
+    .center{ text-align:center; max-width: 850px; padding: 120px 16px 72px; }
+    h1{font-size: clamp(44px, 7vw, 88px); line-height:1.02; margin:0 0 8px}
+    .sub1{letter-spacing:.35em; font-weight:700; font-size: clamp(12px,2vw,16px); opacity:.9;}
+    .sub2{font-size: clamp(14px, 1.6vw, 18px); color:var(--muted); margin:18px auto 28px; max-width:680px}
+    .cta{display:inline-block; padding:12px 22px; border-radius:999px; font-weight:700; text-decoration:none; color:white; background:linear-gradient(90deg, var(--cta-1), var(--cta-2)); box-shadow: 0 10px 30px #ff4fb61f; border:1px solid #ffffff33}
+    .cta:hover{transform: translateY(-1px);}
+
+    .cards{ position:relative; z-index:2; display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:16px; width:min(1100px, 92vw); margin: 40px auto 120px; }
+    .card{ background: var(--card); border:1px solid var(--stroke); border-radius: 20px; padding:18px 18px; backdrop-filter: blur(12px); }
+    .card h3{margin:0 0 6px}
+    .card p{ margin:0; color:var(--muted) }
+
+    .contact{position:relative; z-index:2; width:min(800px,90vw); margin:100px auto; background:var(--card); border:1px solid var(--stroke); border-radius:20px; padding:30px; backdrop-filter: blur(12px); text-align:center;}
+    .contact h2{margin-top:0;}
+    .contact img{height:60px; margin-bottom:15px;}
+    .contact form{display:flex; flex-direction:column; gap:12px; max-width:500px; margin:0 auto;}
+    .contact input{padding:12px; border-radius:999px; border:1px solid var(--stroke); background:rgba(255,255,255,.05); color:var(--text); outline:none;}
+    .contact button{padding:12px; border-radius:999px; border:none; font-weight:700; color:white; cursor:pointer; background:linear-gradient(90deg,var(--cta-1),var(--cta-2));}
+
+    .blobs{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+    .blob{position:absolute; width:280px; height:280px; background: radial-gradient(120px 120px at 35% 30%, #ffffff66 0%, transparent 60%),
+                                    radial-gradient(circle at 35% 30%, var(--blob-a), transparent 40%),
+                                    radial-gradient(circle at 65% 70%, var(--blob-b), transparent 45%);
+      filter: blur(6px) saturate(120%);
+      opacity:.95; border-radius: 42% 58% 63% 37% / 47% 43% 57% 53%;
+      mix-blend-mode: screen;
+      animation: float var(--dur, 14s) ease-in-out infinite alternate,
+                 morph var(--morph, 18s) ease-in-out infinite alternate;
+    }
+    @keyframes float{ from{ transform: translate(var(--tx,0), var(--ty,0)) scale(1)} to{ transform: translate(calc(var(--tx,0) * -1), calc(var(--ty,0) * -1)) scale(1.06) }}
+    @keyframes morph{ 0%{ border-radius:42% 58% 63% 37% / 47% 43% 57% 53%}
+                      50%{ border-radius:60% 40% 35% 65% / 55% 45% 55% 45%}
+                      100%{ border-radius:33% 67% 44% 56% / 58% 36% 64% 42%}}
+
+    @media(max-width:640px){
+      .nav{padding:8px 10px}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <img src="64xlogocede.png" alt="CedeSync Logo" />
+    <div class="grow"></div>
+    <a href="#community">Community</a>
+    <a href="#backtesting">Backtesting</a>
+    <a href="#propfirm">Prop Firm</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header class="hero">
+    <div class="center">
+      <img src="512logocede.png" alt="CedeSync Logo" style="height:100px; margin-bottom:20px;" />
+      <div class="sub1">JOIN THE COMMUNITY</div>
+      <h1>CedeSync</h1>
+      <p class="sub2">Be part of a growing trading community where everyone helps each other improve and profit. Start discussions, share strategies, and connect with like-minded traders.</p>
+      <a class="cta" href="https://discord.gg/NEjU8uRn/" target="_blank">Join Our Discord</a>
+    </div>
+  </header>
+
+  <section class="cards">
+    <article class="card" id="backtesting">
+      <h3>Backtesting (Coming Soon)</h3>
+      <p>Analyze historical data with advanced tools to refine your strategies. Stay tuned for a full backtesting platform integrated into CedeSync.</p>
+    </article>
+    <article class="card" id="propfirm">
+      <h3>Prop Firm Access (Coming Soon)</h3>
+      <p>Prove your skills through our system and gain access to funded accounts. CedeSync will offer unique pricing models based on backtesting performance.</p>
+    </article>
+  </section>
+
+  <section class="contact" id="contact">
+    <img src="64xlogocede.png" alt="CedeSync Logo" />
+    <h2>Stay Updated</h2>
+    <p>Enter your email to receive updates on backtesting tools, prop firm access, and community news.</p>
+    <form>
+      <input type="email" placeholder="Your Email" required />
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+
+  <div class="blobs" id="blobs"></div>
+
+  <script>
+    const container = document.getElementById('blobs');
+    const COUNT = 9;
+    const rand = (min, max) => Math.random() * (max - min) + min;
+
+    for(let i=0;i<COUNT;i++){
+      const b = document.createElement('div');
+      b.className = 'blob';
+      const x = rand(0, 100), y = rand(0, 100);
+      const tx = rand(-40, 40) + 'px';
+      const ty = rand(-60, 60) + 'px';
+      const dur = rand(12, 22) + 's';
+      const morph = rand(16, 26) + 's';
+      const size = rand(200, 420);
+
+      b.style.left = `calc(${x}% - ${size/2}px)`;
+      b.style.top  = `calc(${y}% - ${size/2}px)`;
+      b.style.width = b.style.height = size + 'px';
+      b.style.setProperty('--tx', tx);
+      b.style.setProperty('--ty', ty);
+      b.style.setProperty('--dur', dur);
+      b.style.setProperty('--morph', morph);
+
+      if(Math.random() > .6){
+        b.style.background = `radial-gradient(140px 140px at 35% 30%, #ffffff55 0%, transparent 60%),
+                               radial-gradient(circle at 35% 30%, #ff73c8, transparent 40%),
+                               radial-gradient(circle at 65% 70%, #5f7bff, transparent 45%)`;
+      }
+      container.appendChild(b);
+    }
+  </script>
+</body>
+</html>
